@@ -10,8 +10,14 @@ find_package(catkin REQUIRED COMPONENTS octomap_msgs
 find_package(octomap REQUIRED)
 find_package(Boost REQUIRED COMPONENTS thread )
 
-find_package(Qt5 COMPONENTS Core Widgets REQUIRED)
-set(QT_LIBRARIES Qt5::Widgets)
+# Qt 5 or 6
+if("${rviz_QT_VERSION}" VERSION_LESS "6")
+  find_package(Qt5 ${rviz_QT_VERSION} REQUIRED Core Widgets)
+  set(QT_LIBRARIES Qt5::Widgets)
+else()
+  find_package(Qt6 ${rviz_QT_VERSION} REQUIRED Core Widgets)
+  set(QT_LIBRARIES Qt6::Widgets)
+endif()
 
 set(CMAKE_AUTOMOC ON)
 
